@@ -1,36 +1,140 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Oatmeal
 
-## Getting Started
+Oatmeal is a [Tailwind Plus](https://tailwindcss.com/plus) SaaS Marketing Kit built using [Tailwind CSS](https://tailwindcss.com) and [Elements](https://tailwindcss.com/plus/ui-blocks/documentation/elements).
 
-First, run the development server:
+## Quickstart using your coding agent
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+If you are using a coding agent like Claude Code, Cursor, Codex, etc., the quickest way to get started is by using the following prompt and pointing its to this file:
+
+```
+Please install the Oatmeal Tailwind Plus template into my project following the documentation from @path-to-oatmeal-template/README.md.
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Installation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Install required dependencies
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Oatmeal requires Tailwind CSS v4 to be set up in your project. If this is not set up already, check out the [official installation guide for your setup](https://tailwindcss.com/docs/installation) or the [Tailwind CSS v4 upgrade guide](https://tailwindcss.com/docs/upgrade-guide).
 
-## Learn More
+In addition to Tailwind CSS, add the following dependencies to your project:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install clsx @tailwindplus/elements@latest
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Set up CSS file
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Add the following CSS to your global stylesheet:
 
-## Deploy on Vercel
+```css
+@import 'tailwindcss';
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+@theme {
+  --font-display: 'Instrument Serif', serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+  --color-olive-50: oklch(98.8% 0.003 106.5);
+  --color-olive-100: oklch(96.6% 0.005 106.5);
+  --color-olive-200: oklch(93% 0.007 106.5);
+  --color-olive-300: oklch(88% 0.011 106.6);
+  --color-olive-400: oklch(73.7% 0.021 106.9);
+  --color-olive-500: oklch(58% 0.031 107.3);
+  --color-olive-600: oklch(46.6% 0.025 107.3);
+  --color-olive-700: oklch(39.4% 0.023 107.4);
+  --color-olive-800: oklch(28.6% 0.016 107.4);
+  --color-olive-900: oklch(22.8% 0.013 107.4);
+  --color-olive-950: oklch(15.3% 0.006 107.1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-olive-100);
+    --scroll-padding-top: 0;
+    scroll-padding-top: var(--scroll-padding-top);
+
+    @variant dark {
+      background-color: var(--color-olive-950);
+    }
+  }
+}
+```
+
+### 3. Set up fonts
+
+Add the following meta tags to the `<head>` tag in your project:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+  rel="stylesheet"
+/>
+```
+
+### 4. Copy the components to your project
+
+Add the components from the Oatmeal ZIP download to your project:
+
+```bash
+cp ~/Downloads/oatmeal/components /your-project/src/components
+```
+
+### 5. Set up the `@` alias
+
+All the components in Oatmeal use an `@` alias that's expected to resolve to the
+components directory in your project. If you don't already have this in place,
+update your `tsconfig.json`:
+
+```json
+{
+  "compilerOptions": {
+    // ... your existing TypeScript config
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+```
+
+### 6. Replace anchor links with SPA-link equivalent (Optional)
+
+If your framework provides an SPA-link component, you'll want to replace all `<a>` instances in the Oatmeal components with your link component.
+
+Here's an example of how you'd do this in Next.js using their `Link` component:
+
+```diff
+diff --git a/components/elements/link.tsx b/components/elements/link.tsx
+index 722b00e..f341d85 100644
+--- a/components/elements/link.tsx
++++ b/components/elements/link.tsx
+@@ -1,5 +1,6 @@
+ import { clsx } from 'clsx/lite'
++import NextLink from 'next/link'
+ import type { ComponentProps } from 'react'
+
+@@ -9,7 +10,7 @@ export function Link({
+   href: string
+ } & Omit<ComponentProps<'a'>, 'href'>) {
+   return (
+-    <a
++    <NextLink
+       href={href}
+       className={clsx(
+         'inline-flex items-center gap-2 text-sm/7 font-medium',
+
+```
+
+## License
+
+This site template is a commercial product and is licensed under the [Tailwind Plus license](https://tailwindcss.com/plus/license).
+
+## Learn more
+
+To learn more about the technologies used in this site template, see the following resources:
+
+- [Tailwind CSS](https://tailwindcss.com/docs) - the official Tailwind CSS documentation
+- [Elements](https://tailwindcss.com/plus/ui-blocks/documentation/elements) - the official Elements documentation

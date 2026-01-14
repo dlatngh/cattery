@@ -1,7 +1,19 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  /* config options here */
-};
+   images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "www.vetstreet.com",
+      },
+      {
+        protocol: "https",
+        hostname: "images2.alphacoders.com"
+      }
+      
+    ],
+  },
+}
 
-export default nextConfig;
+export default nextConfig
